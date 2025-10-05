@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Flicker Fade — Learn More</title>
+
+  <!-- Match fonts used in the reference file -->
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* --- Base / match theme from km1.html --- */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html,body { height: 100%; }
+    body {
+      font-family: 'Libre Franklin', sans-serif;
+      background: linear-gradient(135deg, #E8E0D3, #EDDECA, #F8F2E9);
+      color: #4b3b2b;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      padding: 2.25rem 1rem;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1000px;
+      background: rgba(255,255,255,0.55);
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(75,59,43,0.08);
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header.page-title {
+      font-family: 'Merriweather', serif;
+      font-size: 2.6rem;
+      color: #5a4a36;
+      margin-bottom: 0.6rem;
+      text-align: center;
+      letter-spacing: -0.5px;
+    }
+
+    p.lead {
+      text-align: center;
+      color: #6a5a44;
+      font-size: 1.05rem;
+      margin-bottom: 1.6rem;
+      line-height: 1.5;
+    }
+
+    /* Team section */
+    .team {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px,1fr));
+      gap: 1rem;
+      margin-bottom: 1.7rem;
+    }
+    .member {
+      background: linear-gradient(180deg, rgba(250,246,241,0.7), rgba(245,239,232,0.6));
+      border: 1px solid rgba(122,92,58,0.08);
+      padding: 1rem;
+      border-radius: 12px;
+      text-align: left;
+      min-height: 90px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .member .code { font-weight:700; color:#7a5c3a; margin-bottom:6px; }
+    .member .name { font-size:1.05rem; color:#4b3b2b; font-weight:600; }
+
+    /* Categories & games */
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.7rem;
+    }
+    .cat {
+      background: linear-gradient(180deg, rgba(237,222,202,0.35), rgba(248,242,233,0.35));
+      border-radius: 12px;
+      padding: 1rem;
+      border: 1px solid rgba(122,92,58,0.06);
+      min-height: 320px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+    .cat h3 { margin: 0; font-size: 1.15rem; color:#7a5c3a; font-weight:700; font-family: 'Merriweather', serif; }
+    .cat p { color:#6a5a44; line-height:1.45; font-size:0.98rem; }
+
+    .games {
+      margin-top: 0.5rem;
+      display: grid;
+      gap: 0.6rem;
+    }
+    .game {
+      background: rgba(255,255,255,0.7);
+      border-radius: 10px;
+      padding: 0.8rem;
+      border: 1px solid rgba(122,92,58,0.06);
+    }
+    .game h4 { margin: 0 0 6px 0; font-size: 1rem; color:#5a4432; font-weight:700; }
+    .game p { margin:0; color:#6a5a44; font-size:0.92rem; }
+
+    /* Footer and navigation */
+    .nav {
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      margin-top: 1.4rem;
+      align-items:center;
+    }
+    .btn {
+      display:inline-block;
+      padding: 0.9rem 1.6rem;
+      border-radius: 12px;
+      text-decoration:none;
+      font-weight:700;
+      color:#fff;
+      background: linear-gradient(135deg, #7a5c3a, #a98352);
+      box-shadow: 0 6px 12px rgba(122,92,58,0.25);
+    }
+    .ghost {
+      background: transparent;
+      color: #7a5c3a;
+      border: 1px solid rgba(122,92,58,0.12);
+    }
+
+    /* Decorative shapes (match reference) */
+    .floating {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      z-index: 0;
+      opacity: 0.45;
+    }
+    .float-a { width: 240px; height:240px; left:-60px; top:-60px; background: rgba(237,222,202,0.4); }
+    .float-b { width: 180px; height:180px; right:-40px; bottom:-40px; background: rgba(232,224,211,0.4); }
+
+    /* Responsive */
+    @media (max-width: 880px) {
+      .categories { grid-template-columns: 1fr; }
+      .team { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .team { grid-template-columns: 1fr; }
+      header.page-title { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" role="main" aria-labelledby="learn-title">
+    <div class="floating float-a" aria-hidden="true"></div>
+    <div class="floating float-b" aria-hidden="true"></div>
+
+    <header id="learn-title" class="page-title">Learn More — Flicker Fade</header>
+
+    <p class="lead">
+      Dive deeper into the world of Flicker Fade. Below you'll find the team behind the game, the three nostalgia eras (Old / Mid / New), and what each mini-game feels like in those eras.
+    </p>
+
+    <!-- Team -->
+    <section aria-labelledby="team-title" style="margin-bottom:1.2rem;">
+      <h2 id="team-title" style="font-family:'Merriweather',serif;color:#5a4a36;margin-bottom:0.6rem;">The Team</h2>
+
+      <div class="team" aria-hidden="false">
+        <div class="member">
+          <div class="code">C/2948</div>
+          <div class="name">Aarika Jalan</div>
+          <div style="font-size:0.88rem;color:#8b7258;margin-top:6px;">Aarika excels in JavaScript, building functions, crafting logic, solving challenges, debugging errors, creating interactivity, designing interfaces, enhancing websites, optimizing code, developing engaging dynamic applications seamlessly.</div>
+        </div>
+
+        <div class="member">
+          <div class="code">M/2982</div>
+          <div class="name">Tithi Agarwal</div>
+          <div style="font-size:0.88rem;color:#8b7258;margin-top:6px;">Tithi focuses on formatting, aligning paragraphs, adjusting margins, balancing spacing, refining styles, organizing sections, beautifying pages, improving clarity, enhancing readability, presenting polished structured documents.</div>
+        </div>
+
+        <div class="member">
+          <div class="code">C/3078</div>
+          <div class="name">Kimaya Moriani</div>
+          <div style="font-size:0.88rem;color:#8b7258;margin-top:6px;">Kimaya works across platforms, connecting systems, adapting tools, bridging devices, integrating technologies, ensuring compatibility, testing software, optimizing apps, exploring flexibility, delivering seamless digital experiences everywhere.</div>
+        </div>
+
+        <div class="member">
+          <div class="code">M/3115</div>
+          <div class="name">Aarna Agarwal</div>
+          <div style="font-size:0.88rem;color:#8b7258;margin-top:6px;">Aarna refines formatting, shaping layouts, arranging elements, standardizing headings, smoothing alignment, applying templates, beautifying text, elevating visuals, harmonizing flow, delivering consistent, clear, professional presentation.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section aria-labelledby="cat-title">
+      <h2 id="cat-title" style="font-family:'Merriweather',serif;color:#5a4a36;margin-bottom:0.6rem;">Three Nostalgias / Eras</h2>
+
+      <div class="categories" role="list">
+        <!-- OLD -->
+        <article class="cat" role="listitem" aria-labelledby="old-title">
+          <h3 id="old-title">Old — Classic Flicker</h3>
+          <p>
+            The <strong>Old</strong> era channels classic, tactile nostalgia: imagine warm, slightly grainy textures, familiar jingles, and simple mechanics that reward memorization and pattern-recognition.
+            This mode is relaxed — perfect for players who love retro vibes and a slower, reflective pace.
+          </p>
+
+          <div class="games" aria-label="Old era games">
+            <div class="game">
+              <h4>Match Icons</h4>
+              <p>Traditional memory match: vintage icon set, fewer power-ups, and a slower reveal speed to mimic flipping old picture cards.</p>
+            </div>
+
+            <div class="game">
+              <h4>Guess the Celebrity</h4>
+              <p>Silhouette-based hints and era-limited clues (old-school style hints like 'classic role' or 'film studio'), encouraging recall of golden-era icons.</p>
+            </div>
+
+            <div class="game">
+              <h4>Guess the Song</h4>
+              <p>Short instrumental snippets with slightly lower fidelity (tape-like effect). Songs come from long-cherished playlists — think simple, hummable melodies.</p>
+            </div>
+
+            <div class="game">
+              <h4>Guess the Movie</h4>
+              <p>Poster fragments and classic tagline clues. Hints focus on plot beats instead of flashy modern visuals — encourages remembering storylines and stars.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- MID -->
+        <article class="cat" role="listitem" aria-labelledby="mid-title">
+          <h3 id="mid-title">Mid — Transitional Retro</h3>
+          <p>
+            The <strong>Mid</strong> era blends analog charm with early-digital polish: crisper visuals than Old, brighter audio, and modest power-ups. This era feels like a familiar update — nostalgic, but with new conveniences.
+          </p>
+
+          <div class="games" aria-label="Mid era games">
+            <div class="game">
+              <h4>Match Icons</h4>
+              <p>Faster reveals, slightly larger icon pool, and era-themed unlockables (pixel-art icons and small animated flips).</p>
+            </div>
+
+            <div class="game">
+              <h4>Guess the Celebrity</h4>
+              <p>Hints include decade-specific trivia and partial name scrambles — a little more interactive for players who enjoy detective-style clues.</p>
+            </div>
+
+            <div class="game">
+              <h4>Guess the Song</h4>
+              <p>Clearer clips with identifiable hooks and short lyric fragments. The songs are chart-favorites from the transitional decades.</p>
+            </div>
+
+            <div class="game">
+              <h4>Guess the Movie</h4>
+              <p>Teaser clips and stylized posters with more visual detail; players get intermediate-level hints that reward both memory and intuition.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- NEW -->
+        <article class="cat" role="listitem" aria-labelledby="new-title">
+          <h3 id="new-title">New — Modern Remix</h3>
+          <p>
+            The <strong>New</strong> era is energetic and polished: vibrant visuals, fast-paced rounds, modern remixes of songs, and dynamic hint systems. Perfect for players who love quick reflexes and layered challenges.
+          </p>
+
+          <div class="games" aria-label="New era games">
+            <div class="game">
+              <h4>Match Icons</h4>
+              <p>Large icon sets, time-based multipliers, animated transitions, and special combo rewards for rapid matches.</p>
+            </div>
+
+            <div class="game">
+              <h4>Guess the Celebrity</h4>
+              <p>Fast silhouette morphs, voice-clipped hints, and social-shareable moments — designed for quick, confident guesses.</p>
+            </div>
+
+            <div class="game">
+              <h4>Guess the Song</h4>
+              <p>Polished, high-fidelity clips with mashups and remixes; performance-based scoring rewards accuracy and speed.</p>
+            </div>
+
+            <div class="game">
+              <h4>Guess the Movie</h4>
+              <p>Dynamic trailer snippets, scene mashups, and contextual hint choices that let players pick the type of clue they prefer.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Short wrap-up -->
+    
+    </section>
+
+    <!-- Nav / Footer -->
+    <div class="nav" role="navigation" aria-label="learn more navigation">
+      <a class="btn" href="main-game.html">Back to Game</a>
+      <div style="display:flex; gap:10px;">
+        
+      
+      </div>
+    </div>
+
+    <footer style="margin-top:1.2rem;color:rgba(75,59,43,0.6);font-size:0.9rem;text-align:center;">
+      &copy; 2025 Flicker Fade Games — crafted with care by the team above.
+    </footer>
+  </div>
+</body>
+</html>
